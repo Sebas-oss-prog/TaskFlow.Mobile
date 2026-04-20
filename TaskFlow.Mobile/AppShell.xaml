@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="TaskFlow.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:mi="http://www.aathifmahir.com/dotnet/2022/maui/icons"
+    xmlns:views="clr-namespace:TaskFlow.Mobile.Views"
+    FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light=#FFF8FAFC, Dark=#111827}"
+    Shell.TabBarForegroundColor="{AppThemeBinding Light=#1D4ED8, Dark=#93C5FD}"
+    Shell.TabBarTitleColor="{AppThemeBinding Light=#1D4ED8, Dark=#93C5FD}"
+    Shell.TabBarUnselectedColor="{AppThemeBinding Light=#64748B, Dark=#6B7280}">
+
+    <TabBar>
+        <Tab Title="Мои задачи" Icon="{mi:Material Icon=Checklist}">
+            <ShellContent ContentTemplate="{DataTemplate views:MyTasksPage}" Route="mytasks" />
+        </Tab>
+        <Tab Title="Календарь" Icon="{mi:Material Icon=CalendarMonth}">
+            <ShellContent ContentTemplate="{DataTemplate views:CalendarPage}" Route="calendar" />
+        </Tab>
+        <Tab Title="AI Помощник" Icon="{mi:Material Icon=SmartToy}">
+            <ShellContent ContentTemplate="{DataTemplate views:AIAssistantPage}" Route="assistant" />
+        </Tab>
+        <Tab Title="Шаблоны" Icon="{mi:Material Icon=Description}">
+            <ShellContent ContentTemplate="{DataTemplate views:TemplatesPage}" Route="templates" />
+        </Tab>
+    </TabBar>
+</Shell>

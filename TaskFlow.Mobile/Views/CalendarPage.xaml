@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TaskFlow.Mobile.Views.CalendarPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:calendar="clr-namespace:Syncfusion.Maui.Calendar;assembly=Syncfusion.Maui.Calendar">
+
+    <Grid Padding="20">
+        <VerticalStackLayout Spacing="16">
+            <Label Text="Календарь" FontSize="28" FontFamily="OpenSansSemibold" />
+            <calendar:SfCalendar />
+            <Label Text="Следующим шагом сюда перенесём список задач на выбранную дату из desktop-версии." TextColor="{AppThemeBinding Light=#475569, Dark=#CBD5E1}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

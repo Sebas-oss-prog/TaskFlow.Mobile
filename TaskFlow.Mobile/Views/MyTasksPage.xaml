@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TaskFlow.Mobile.Views.MyTasksPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
+    xmlns:models="clr-namespace:TaskFlow.Mobile.Models"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:viewModels="clr-namespace:TaskFlow.Mobile.ViewModels"
+    x:DataType="viewModels:MyTasksViewModel"
+    Title="Мои задачи">
+
+    <Grid RowDefinitions="Auto,Auto,*" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#020617}">
+        <Grid Padding="20,20,20,12">
+            <Border BackgroundColor="#1D4ED8" StrokeThickness="0" StrokeShape="RoundRectangle 28">
+                <Grid Padding="20" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Мои задачи" FontFamily="OpenSansSemibold" FontSize="30" TextColor="White" />
+                        <Label Text="{Binding CurrentUserName}" FontSize="16" TextColor="#DBEAFE" />
+                        <Label Text="{Binding SummaryText}" FontSize="13" TextColor="#BFDBFE" />
+                    </VerticalStackLayout>
+
+                    <Border Grid.Column="1" BackgroundColor="#2563EB" Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 20" VerticalOptions="Start">
+                        <Label Text="TF" FontFamily="OpenSansSemibold" TextColor="White" FontSize="16" />
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" Padding="20,0,20,12" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <Border Stroke="{AppThemeBinding Light=#CBD5E1, Dark=#334155}" StrokeShape="RoundRectangle 18" BackgroundColor="{AppThemeBinding Light=White, Dark=#111827}" Padding="14,4">
+                <Picker Title="Фильтр по статусу" ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding SelectedStatusFilter}" />
+            </Border>
+
+            <material:MaterialButton Grid.Column="1" Text="Обновить" HeightRequest="52" Command="{Binding RefreshCommand}" IsBusy="{Binding IsBusy}" />
+        </Grid>
+
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding FilteredTasks}" Margin="20,0,20,20" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="24,48" Spacing="12" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="Задачи не найдены" FontFamily="OpenSansSemibold" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding EmptyStateMessage}" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:TaskItem">
+                        <material:MaterialCard Margin="0,0,0,14" Padding="18" BackgroundColor="{AppThemeBinding Light=White, Dark=#111827}">
+                            <VerticalStackLayout Spacing="14">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                    <CheckBox IsChecked="{Binding IsCompleted}">
+                                        <CheckBox.Behaviors>
+                                            <toolkit:EventToCommandBehavior
+                                                EventName="CheckedChanged"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleCompletedCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </CheckBox.Behaviors>
+                                    </CheckBox>
+
+                                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                        <Label Text="{Binding Title}" FontSize="17" FontFamily="OpenSansSemibold" LineBreakMode="WordWrap" />
+                                        <Label Text="{Binding Description}" FontSize="13" TextColor="{AppThemeBinding Light=#475569, Dark=#CBD5E1}" LineBreakMode="WordWrap" />
+                                    </VerticalStackLayout>
+
+                                    <Border
+                                        Grid.Column="2"
+                                        Padding="10,6"
+                                        BackgroundColor="{Binding Status, Converter={StaticResource TaskStatusToColorConverter}}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 14"
+                                        VerticalOptions="Start">
+                                        <Label Text="{Binding Status}" FontSize="12" TextColor="White" FontFamily="OpenSansSemibold" />
+                                    </Border>
+                                </Grid>
+
+                                <HorizontalStackLayout Spacing="8">
+                                    <Border Padding="10,6" BackgroundColor="{AppThemeBinding Light=#EFF6FF, Dark=#1E3A8A}" StrokeThickness="0" StrokeShape="RoundRectangle 14">
+                                        <Label Text="{Binding ResponsibleName}" FontSize="12" TextColor="{AppThemeBinding Light=#1D4ED8, Dark=White}" />
+                                    </Border>
+                                    <Border Padding="10,6" BackgroundColor="{AppThemeBinding Light=#FEF3C7, Dark=#78350F}" StrokeThickness="0" StrokeShape="RoundRectangle 14">
+                                        <Label Text="{Binding Priority}" FontSize="12" TextColor="{AppThemeBinding Light=#92400E, Dark=#FDE68A}" />
+                                    </Border>
+                                    <Border Padding="10,6" BackgroundColor="{AppThemeBinding Light=#F1F5F9, Dark=#1F2937}" StrokeThickness="0" StrokeShape="RoundRectangle 14">
+                                        <Label Text="{Binding DueDate, StringFormat='До {0:dd.MM.yyyy}'}" FontSize="12" TextColor="{AppThemeBinding Light=#334155, Dark=#E2E8F0}" />
+                                    </Border>
+                                </HorizontalStackLayout>
+
+                                <material:MaterialButton
+                                    HeightRequest="48"
+                                    BackgroundColor="{Binding Status, Converter={StaticResource TaskStatusToColorConverter}}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.CycleStatusCommand}"
+                                    CommandParameter="{Binding .}"
+                                    Text="{Binding Status, Converter={StaticResource TaskStatusToLabelConverter}}" />
+                            </VerticalStackLayout>
+                        </material:MaterialCard>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

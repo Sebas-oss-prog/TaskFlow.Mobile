@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TaskFlow.Mobile.Views.TemplatesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Grid Padding="20">
+        <VerticalStackLayout Spacing="16">
+            <Label Text="Шаблоны" FontSize="28" FontFamily="OpenSansSemibold" />
+            <Label Text="Здесь будет каталог типовых поручений. Пока оставил аккуратную заглушку, чтобы структура приложения уже была полной." TextColor="{AppThemeBinding Light=#475569, Dark=#CBD5E1}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
