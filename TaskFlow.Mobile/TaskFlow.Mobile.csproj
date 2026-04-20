@@ -37,10 +37,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <MauiXaml Update="Views\AIAssistantPage.xaml">
+    <MauiXaml Update="Views\ChatListPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
-    <MauiXaml Update="Views\CalendarPage.xaml">
+    <MauiXaml Update="Views\ChatPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </MauiXaml>
+    <MauiXaml Update="Views\CreateTaskPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
     <MauiXaml Update="Views\LoginPage.xaml">
@@ -49,7 +52,7 @@
     <MauiXaml Update="Views\MyTasksPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
-    <MauiXaml Update="Views\TemplatesPage.xaml">
+    <MauiXaml Update="Views\ProfilePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
   </ItemGroup>

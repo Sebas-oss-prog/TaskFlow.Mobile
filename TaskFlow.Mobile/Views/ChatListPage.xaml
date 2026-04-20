@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TaskFlow.Mobile.Views.ChatListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
+    xmlns:viewModels="clr-namespace:TaskFlow.Mobile.ViewModels"
+    x:DataType="viewModels:ChatListViewModel"
+    Title="Чаты">
+
+    <Grid RowDefinitions="Auto,*" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#020617}">
+        <!-- Заголовок -->
+        <Grid Padding="20">
+            <Border BackgroundColor="#1D4ED8" StrokeThickness="0" StrokeShape="RoundRectangle 28">
+                <Grid Padding="20" ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Чаты" FontFamily="OpenSansSemibold" FontSize="30" TextColor="White" />
+                        <Label Text="Общайтесь с коллегами" FontSize="15" TextColor="#DBEAFE" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1" BackgroundColor="#2563EB" Padding="12" StrokeThickness="0" StrokeShape="RoundRectangle 20" VerticalOptions="Start">
+                        <Label Text="💬" FontSize="20" TextColor="White" />
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Список чатов -->
+        <RefreshView Grid.Row="1" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Chats}" Margin="20,0,20,20" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="24,48" Spacing="12" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Label Text="Нет доступных чатов" FontFamily="OpenSansSemibold" HorizontalTextAlignment="Center" />
+                        <Label Text="Список сотрудников пуст или не загрузился" HorizontalTextAlignment="Center" TextColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="viewModels:ChatPreviewItem">
+                        <material:MaterialCard Margin="0,0,0,12" Padding="16" BackgroundColor="{AppThemeBinding Light=White, Dark=#111827}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                <!-- Аватар -->
+                                <Border
+                                    WidthRequest="48"
+                                    HeightRequest="48"
+                                    BackgroundColor="{Binding HasUnread, Converter={StaticResource HasUnreadToColorConverter}}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 24">
+                                    <Label
+                                        Text="{Binding Initials}"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="Center"
+                                        TextColor="White"
+                                        FontSize="16"
+                                        FontFamily="OpenSansSemibold" />
+                                </Border>
+
+                                <!-- Инфо -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                    <Label Text="{Binding User.FullName}" FontSize="16" FontFamily="OpenSansSemibold" />
+                                    <Label
+                                        Text="{Binding LastMessageText}"
+                                        FontSize="13"
+                                        TextColor="{AppThemeBinding Light=#475569, Dark=#CBD5E1}"
+                                        LineBreakMode="TailTruncation"
+                                        FontAttributes="{Binding HasUnread, Converter={StaticResource HasUnreadToFontAttributesConverter}}" />
+                                </VerticalStackLayout>
+
+                                <!-- Время и статус -->
+                                <VerticalStackLayout Grid.Column="2" Spacing="4" HorizontalOptions="End">
+                                    <Label Text="{Binding LastMessageTime}" FontSize="12" TextColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}" />
+                                    <Border
+                                        IsVisible="{Binding HasUnread}"
+                                        BackgroundColor="#1D4ED8"
+                                        WidthRequest="10"
+                                        HeightRequest="10"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 5"
+                                        HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <material:MaterialCard.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenChatCommand}" CommandParameter="{Binding .}" />
+                            </material:MaterialCard.GestureRecognizers>
+                        </material:MaterialCard>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

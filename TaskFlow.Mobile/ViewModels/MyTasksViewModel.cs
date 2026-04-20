@@ -10,8 +10,8 @@ public partial class MyTasksViewModel : BaseViewModel
 {
     private readonly ISupabaseService _supabaseService;
 
-    public ObservableCollection<TaskItem> Tasks { get; } = [];
-    public ObservableCollection<TaskItem> FilteredTasks { get; } = [];
+    public ObservableCollection<TaskItemViewModel> Tasks { get; } = [];
+    public ObservableCollection<TaskItemViewModel> FilteredTasks { get; } = [];
 
     public IReadOnlyList<string> StatusFilters => TaskStatuses.Items;
 
@@ -33,10 +33,14 @@ public partial class MyTasksViewModel : BaseViewModel
     [ObservableProperty]
     private string emptyStateMessage = "Задачи не найдены";
 
+    [ObservableProperty]
+    private bool isAdmin;
+
     public MyTasksViewModel(ISupabaseService supabaseService)
     {
         _supabaseService = supabaseService;
         Title = "Мои задачи";
+        IsAdmin = CurrentUser.IsAdmin;
     }
 
     partial void OnSelectedStatusFilterChanged(string value)
@@ -64,10 +68,23 @@ public partial class MyTasksViewModel : BaseViewModel
     }
 
     [RelayCommand]
-    private async Task CycleStatusAsync(TaskItem? task)
+    private async Task CreateTaskAsync()
+    {
+        await Shell.Current.GoToAsync("CreateTaskPage");
+    }
+
+    [RelayCommand]
+    private async Task CycleStatusAsync(TaskItemViewModel? task)
     {
         if (task is null || IsBusy)
         {
+            return;
+        }
+
+        // Проверяем права на редактирование
+        if (!task.CanEdit)
+        {
+            await Application.Current.MainPage.DisplayAlert("Ошибка", "У вас нет прав на изменение этой задачи", "OK");
             return;
         }
 
@@ -75,10 +92,17 @@ public partial class MyTasksViewModel : BaseViewModel
     }
 
     [RelayCommand]
-    private async Task ToggleCompletedAsync(TaskItem? task)
+    private async Task ToggleCompletedAsync(TaskItemViewModel? task)
     {
         if (task is null || IsBusy)
         {
+            return;
+        }
+
+        // Проверяем права на редактирование
+        if (!task.CanEdit)
+        {
+            await Application.Current.MainPage.DisplayAlert("Ошибка", "У вас нет прав на изменение этой задачи", "OK");
             return;
         }
 
@@ -111,7 +135,7 @@ public partial class MyTasksViewModel : BaseViewModel
         }
     }
 
-    private async Task UpdateTaskStatusAsync(TaskItem task, string newStatus)
+    private async Task UpdateTaskStatusAsync(TaskItemViewModel task, string newStatus)
     {
         try
         {
@@ -120,6 +144,7 @@ public partial class MyTasksViewModel : BaseViewModel
             var updated = await _supabaseService.UpdateTaskStatusAsync(task, newStatus);
             if (!updated)
             {
+                await Application.Current.MainPage.DisplayAlert("Ошибка", "Не удалось обновить статус задачи", "OK");
                 return;
             }
 
@@ -154,6 +179,7 @@ public partial class MyTasksViewModel : BaseViewModel
     {
         CurrentUserName = CurrentUser.User?.FullName ?? "Гость";
         CurrentUserRole = CurrentUser.User?.Role ?? "Не авторизован";
+        IsAdmin = CurrentUser.IsAdmin;
 
         var doneCount = Tasks.Count(task => task.IsCompleted);
         SummaryText = Tasks.Count == 0

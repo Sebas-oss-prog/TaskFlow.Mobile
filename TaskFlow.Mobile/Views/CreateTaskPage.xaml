@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TaskFlow.Mobile.Views.CreateTaskPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
+    xmlns:viewModels="clr-namespace:TaskFlow.Mobile.ViewModels"
+    x:DataType="viewModels:CreateTaskViewModel"
+    Title="Новая задача"
+    Shell.NavBarIsVisible="True">
+
+    <Grid RowDefinitions="*,Auto" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#020617}">
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="24">
+                <!-- Заголовок -->
+                <Grid HeightRequest="160">
+                    <Border BackgroundColor="#1D4ED8" StrokeThickness="0" StrokeShape="RoundRectangle 32">
+                        <Grid>
+                            <BoxView Opacity="0.15" Color="White" CornerRadius="180" WidthRequest="160" HeightRequest="160" HorizontalOptions="End" VerticalOptions="Start" TranslationX="40" TranslationY="-20" />
+                            <VerticalStackLayout Padding="24" Spacing="8" VerticalOptions="End">
+                                <Label Text="Создание задачи" FontFamily="OpenSansSemibold" FontSize="28" TextColor="White" />
+                                <Label Text="Назначьте задачу сотруднику" FontSize="15" TextColor="#DBEAFE" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- Форма -->
+                <material:MaterialCard Padding="20" BackgroundColor="{AppThemeBinding Light=White, Dark=#111827}">
+                    <VerticalStackLayout Spacing="20">
+                        <!-- Название -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Название задачи" FontFamily="OpenSansSemibold" FontSize="16" />
+                            <Border Stroke="{AppThemeBinding Light=#CBD5E1, Dark=#334155}" StrokeShape="RoundRectangle 18" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#1F2937}" Padding="14,4">
+                                <Entry Placeholder="Введите название" Text="{Binding TaskTitle}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Описание -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Описание" FontFamily="OpenSansSemibold" FontSize="16" />
+                            <Border Stroke="{AppThemeBinding Light=#CBD5E1, Dark=#334155}" StrokeShape="RoundRectangle 18" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#1F2937}" Padding="14">
+                                <Editor Placeholder="Введите описание (необязательно)" Text="{Binding Description}" AutoSize="TextChanges" HeightRequest="100" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Ответственный -->
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="Ответственный" FontFamily="OpenSansSemibold" FontSize="16" />
+                            <Border Stroke="{AppThemeBinding Light=#CBD5E1, Dark=#334155}" StrokeShape="RoundRectangle 18" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#1F2937}" Padding="14,4">
+                                <Picker Title="Выберите сотрудника" ItemsSource="{Binding Users}" SelectedItem="{Binding SelectedUser}" ItemDisplayBinding="{Binding FullName}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Приоритет и дата -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Приоритет" FontFamily="OpenSansSemibold" FontSize="16" />
+                                <Border Stroke="{AppThemeBinding Light=#CBD5E1, Dark=#334155}" StrokeShape="RoundRectangle 18" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#1F2937}" Padding="14,4">
+                                    <Picker Title="Выберите приоритет" ItemsSource="{Binding Priorities}" SelectedItem="{Binding SelectedPriority}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="8">
+                                <Label Text="Срок выполнения" FontFamily="OpenSansSemibold" FontSize="16" />
+                                <Border Stroke="{AppThemeBinding Light=#CBD5E1, Dark=#334155}" StrokeShape="RoundRectangle 18" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#1F2937}" Padding="14,4">
+                                    <DatePicker Date="{Binding DueDate}" Format="dd.MM.yyyy" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Ошибка -->
+                        <Label Text="{Binding ErrorMessage}" TextColor="#DC2626" LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </material:MaterialCard>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Кнопки сохранения/отмены -->
+        <Border Grid.Row="1" BackgroundColor="{AppThemeBinding Light=White, Dark=#111827}" Padding="20">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <material:MaterialButton
+                    Text="Отмена"
+                    Command="{Binding CancelCommand}"
+                    BackgroundColor="{AppThemeBinding Light=#E2E8F0, Dark=#1F2937}"
+                    TextColor="{AppThemeBinding Light=#1D4ED8, Dark=#93C5FD}" />
+
+                <material:MaterialButton
+                    Grid.Column="1"
+                    Text="Создать задачу"
+                    Command="{Binding SaveCommand}"
+                    IsBusy="{Binding IsBusy}" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>  

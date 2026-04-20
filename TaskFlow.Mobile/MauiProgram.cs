@@ -40,21 +40,25 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
+        // Services
         builder.Services.AddSingleton<ISupabaseService, SupabaseService>();
-        builder.Services.AddSingleton<IOllamaService, OllamaService>();
         builder.Services.AddSingleton<AppShell>();
 
+        // ViewModels
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<MyTasksViewModel>();
-        builder.Services.AddTransient<CalendarViewModel>();
-        builder.Services.AddTransient<AiAssistantViewModel>();
-        builder.Services.AddTransient<TemplatesViewModel>();
+        builder.Services.AddTransient<CreateTaskViewModel>();
+        builder.Services.AddTransient<ChatListViewModel>();
+        builder.Services.AddTransient<ChatViewModel>();
+        builder.Services.AddTransient<ProfileViewModel>();
 
+        // Pages
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<MyTasksPage>();
-        builder.Services.AddTransient<CalendarPage>();
-        builder.Services.AddTransient<AIAssistantPage>();
-        builder.Services.AddTransient<TemplatesPage>();
+        builder.Services.AddTransient<CreateTaskPage>();
+        builder.Services.AddTransient<ChatListPage>();
+        builder.Services.AddTransient<ChatPage>();
+        builder.Services.AddTransient<ProfilePage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

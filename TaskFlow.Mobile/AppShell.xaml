@@ -13,17 +13,16 @@
     Shell.TabBarUnselectedColor="{AppThemeBinding Light=#64748B, Dark=#6B7280}">
 
     <TabBar>
-        <Tab Title="Мои задачи" Icon="{mi:Material Icon=Checklist}">
+        <Tab Title="Задачи" Icon="{mi:Material Icon=Checklist}">
             <ShellContent ContentTemplate="{DataTemplate views:MyTasksPage}" Route="mytasks" />
         </Tab>
-        <Tab Title="Календарь" Icon="{mi:Material Icon=CalendarMonth}">
-            <ShellContent ContentTemplate="{DataTemplate views:CalendarPage}" Route="calendar" />
+
+        <Tab Title="Чаты" Icon="{mi:Material Icon=Chat}">
+            <ShellContent ContentTemplate="{DataTemplate views:ChatListPage}" Route="chatlist" />
         </Tab>
-        <Tab Title="AI Помощник" Icon="{mi:Material Icon=SmartToy}">
-            <ShellContent ContentTemplate="{DataTemplate views:AIAssistantPage}" Route="assistant" />
-        </Tab>
-        <Tab Title="Шаблоны" Icon="{mi:Material Icon=Description}">
-            <ShellContent ContentTemplate="{DataTemplate views:TemplatesPage}" Route="templates" />
+
+        <Tab Title="Профиль" Icon="{mi:Material Icon=AccountCircle}">
+            <ShellContent ContentTemplate="{DataTemplate views:ProfilePage}" Route="profile" />
         </Tab>
     </TabBar>
 </Shell>

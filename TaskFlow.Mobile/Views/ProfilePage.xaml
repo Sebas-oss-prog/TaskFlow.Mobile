@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TaskFlow.Mobile.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
+    xmlns:viewModels="clr-namespace:TaskFlow.Mobile.ViewModels"
+    x:DataType="viewModels:ProfileViewModel"
+    Title="Профиль">
+
+    <ScrollView BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#020617}">
+        <VerticalStackLayout Padding="20" Spacing="24">
+            <!-- Аватар и имя -->
+            <Grid HeightRequest="220">
+                <Border BackgroundColor="#1D4ED8" StrokeThickness="0" StrokeShape="RoundRectangle 32">
+                    <Grid>
+                        <BoxView Opacity="0.1" Color="White" CornerRadius="180" WidthRequest="200" HeightRequest="200" HorizontalOptions="Center" VerticalOptions="Start" TranslationY="-40" />
+                        <VerticalStackLayout Spacing="16" VerticalOptions="Center" HorizontalOptions="Center">
+                            <Border WidthRequest="80" HeightRequest="80" BackgroundColor="#2563EB" StrokeThickness="0" StrokeShape="RoundRectangle 40">
+                                <Label Text="{Binding Initials}" VerticalOptions="Center" HorizontalOptions="Center" TextColor="White" FontSize="28" FontFamily="OpenSansSemibold" />
+                            </Border>
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{Binding FullName}" FontFamily="OpenSansSemibold" FontSize="22" TextColor="White" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding Role}" FontSize="14" TextColor="#DBEAFE" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Данные профиля -->
+            <material:MaterialCard Padding="20" BackgroundColor="{AppThemeBinding Light=White, Dark=#111827}">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="Личные данные" FontFamily="OpenSansSemibold" FontSize="18" />
+
+                    <!-- Email -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Email" FontSize="12" TextColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}" />
+                        <Border Stroke="{AppThemeBinding Light=#CBD5E1, Dark=#334155}" StrokeShape="RoundRectangle 16" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#1F2937}" Padding="14,8">
+                            <Label Text="{Binding Email}" FontSize="16" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Телефон -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Телефон" FontSize="12" TextColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}" />
+                        <Border Stroke="{AppThemeBinding Light=#CBD5E1, Dark=#334155}" StrokeShape="RoundRectangle 16" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#1F2937}" Padding="14,8">
+                            <Label Text="{Binding Phone}" FontSize="16" />
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </material:MaterialCard>
+
+            <!-- Кнопка выхода -->
+            <material:MaterialButton
+                Text="Выйти из аккаунта"
+                Command="{Binding LogoutCommand}"
+                BackgroundColor="#DC2626"
+                HeightRequest="52" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

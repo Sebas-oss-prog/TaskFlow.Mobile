@@ -5,10 +5,10 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:material="clr-namespace:HorusStudio.Maui.MaterialDesignControls;assembly=HorusStudio.Maui.MaterialDesignControls"
     xmlns:models="clr-namespace:TaskFlow.Mobile.Models"
-    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     xmlns:viewModels="clr-namespace:TaskFlow.Mobile.ViewModels"
     x:DataType="viewModels:MyTasksViewModel"
-    Title="Мои задачи">
+    Title="Мои задачи"
+    x:Name="Page">
 
     <Grid RowDefinitions="Auto,Auto,*" BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#020617}">
         <Grid Padding="20,20,20,12">
@@ -27,12 +27,25 @@
             </Border>
         </Grid>
 
-        <Grid Grid.Row="1" Padding="20,0,20,12" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <Grid Grid.Row="1" Padding="20,0,20,12" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
             <Border Stroke="{AppThemeBinding Light=#CBD5E1, Dark=#334155}" StrokeShape="RoundRectangle 18" BackgroundColor="{AppThemeBinding Light=White, Dark=#111827}" Padding="14,4">
                 <Picker Title="Фильтр по статусу" ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding SelectedStatusFilter}" />
             </Border>
 
-            <material:MaterialButton Grid.Column="1" Text="Обновить" HeightRequest="52" Command="{Binding RefreshCommand}" IsBusy="{Binding IsBusy}" />
+            <material:MaterialButton 
+                Grid.Column="1" 
+                Text="Создать" 
+                HeightRequest="52" 
+                Command="{Binding CreateTaskCommand}" 
+                BackgroundColor="#16A34A"
+                IsVisible="{Binding IsAdmin}" />
+
+            <material:MaterialButton 
+                Grid.Column="2" 
+                Text="Обновить" 
+                HeightRequest="52" 
+                Command="{Binding RefreshCommand}" 
+                IsBusy="{Binding IsBusy}" />
         </Grid>
 
         <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
@@ -45,18 +58,11 @@
                 </CollectionView.EmptyView>
 
                 <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="models:TaskItem">
+                    <DataTemplate x:DataType="models:TaskItemViewModel">
                         <material:MaterialCard Margin="0,0,0,14" Padding="18" BackgroundColor="{AppThemeBinding Light=White, Dark=#111827}">
                             <VerticalStackLayout Spacing="14">
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
-                                    <CheckBox IsChecked="{Binding IsCompleted}">
-                                        <CheckBox.Behaviors>
-                                            <toolkit:EventToCommandBehavior
-                                                EventName="CheckedChanged"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleCompletedCommand}"
-                                                CommandParameter="{Binding .}" />
-                                        </CheckBox.Behaviors>
-                                    </CheckBox>
+                                    <CheckBox IsChecked="{Binding IsCompleted}" IsEnabled="False" />
 
                                     <VerticalStackLayout Grid.Column="1" Spacing="6">
                                         <Label Text="{Binding Title}" FontSize="17" FontFamily="OpenSansSemibold" LineBreakMode="WordWrap" />
@@ -85,13 +91,6 @@
                                         <Label Text="{Binding DueDate, StringFormat='До {0:dd.MM.yyyy}'}" FontSize="12" TextColor="{AppThemeBinding Light=#334155, Dark=#E2E8F0}" />
                                     </Border>
                                 </HorizontalStackLayout>
-
-                                <material:MaterialButton
-                                    HeightRequest="48"
-                                    BackgroundColor="{Binding Status, Converter={StaticResource TaskStatusToColorConverter}}"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.CycleStatusCommand}"
-                                    CommandParameter="{Binding .}"
-                                    Text="{Binding Status, Converter={StaticResource TaskStatusToLabelConverter}}" />
                             </VerticalStackLayout>
                         </material:MaterialCard>
                     </DataTemplate>

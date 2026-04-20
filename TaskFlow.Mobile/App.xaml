@@ -12,8 +12,16 @@
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
+            <!-- Существующие конвертеры -->
             <converters:TaskStatusToColorConverter x:Key="TaskStatusToColorConverter" />
             <converters:TaskStatusToLabelConverter x:Key="TaskStatusToLabelConverter" />
+
+            <!-- Новые конвертеры -->
+            <converters:BoolToColumnConverter x:Key="BoolToColumnConverter" />
+            <converters:BoolToEndAlignmentConverter x:Key="BoolToEndAlignmentConverter" />
+            <converters:OwnMessageColorConverter x:Key="OwnMessageColorConverter" />
+            <converters:HasUnreadToColorConverter x:Key="HasUnreadToColorConverter" />
+            <converters:HasUnreadToFontAttributesConverter x:Key="HasUnreadToFontAttributesConverter" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -1,6 +1,5 @@
 ﻿using Supabase.Postgrest.Attributes;
 using Supabase.Postgrest.Models;
-using System.Text.Json.Serialization;
 
 namespace TaskFlow.Mobile.Models;
 
@@ -36,13 +35,28 @@ public class TaskItem : BaseModel
 
     [Column("updated_at")]
     public DateTime UpdatedAt { get; set; } = DateTime.Now;
+}
 
-    [JsonIgnore]
+// Расширение для TaskItem с дополнительными свойствами для UI
+public class TaskItemViewModel : TaskItem
+{
     public string ResponsibleName { get; set; } = "Не назначен";
-
-    [JsonIgnore]
     public string AssignedByName { get; set; } = "Система";
-
-    [JsonIgnore]
     public bool IsCompleted => string.Equals(Status, TaskStatuses.Completed, StringComparison.OrdinalIgnoreCase);
+
+    // Свойство для определения, может ли пользователь редактировать задачу
+    public bool CanEdit
+    {
+        get
+        {
+            var currentUser = CurrentUser.User;
+            if (currentUser == null) return false;
+
+            // Админ может редактировать все задачи
+            if (CurrentUser.IsAdmin) return true;
+
+            // Обычный пользователь может редактировать только свои задачи
+            return ResponsibleId == currentUser.Id;
+        }
+    }
 }
